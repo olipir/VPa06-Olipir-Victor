@@ -1,0 +1,21 @@
+[
+  {
+    "invoice_id": "INV-101",
+    "date": "2026-05-10",
+    "customer_name": "ООО «Вектор»",
+    "customer_address": "г. Новосибирск, ул. Красный проспект, 42",
+    "items": [
+      {"name": "Аудит безопасности", "quantity": 1, "unit_price": 45000.00, "total": 45000.00},
+      {"name": "Внедрение системы", "quantity": 1, "unit_price": 120000.00, "total": 120000.00}
+    ]
+  },
+  {
+    "invoice_id": "INV-102",
+    "date": "2026-05-15",
+    "customer_name": "ИП Петрова А.С.",
+    "customer_address": "г. Екатеринбург, ул. Малышева, 8",
+    "items": [
+      {"name": "Дизайн логотипа", "quantity": 1, "unit_price": 20000.00, "total": 20000.00}
+    ]
+  }
+]

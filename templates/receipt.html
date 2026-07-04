@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Чек {{ invoice_id }}</title>
+    <style>
+        @font-face {
+            font-family: 'InvoiceFont';
+            src: url('{{ font_path }}') format('truetype');
+        }
+
+        body {
+            font-family: 'InvoiceFont', 'DejaVu Sans', sans-serif;
+            font-size: 11pt;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #000;
+        }
+
+        .center { text-align: center; }
+
+        .divider {
+            border-top: 1px dashed #999;
+            margin: 12px 0;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 4px 0;
+        }
+
+        .item-name { flex: 1; }
+        .item-price { text-align: right; min-width: 80px; }
+
+        .total {
+            font-weight: bold;
+            font-size: 13pt;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="center">
+        <strong>КАССОВЫЙ ЧЕК</strong><br>
+        № {{ invoice_id }}<br>
+        {{ date }}
+    </div>
+
+    <div class="divider"></div>
+
+    <div>{{ customer_name }}</div>
+    <div style="font-size: 9pt; color: #555;">{{ customer_address }}</div>
+
+    <div class="divider"></div>
+
+    {% for item in items %}
+    <div class="row">
+        <span class="item-name">{{ item.name }} × {{ item.quantity }}</span>
+        <span class="item-price">{{ "%.2f"|format(item.total) }} ₽</span>
+    </div>
+    {% endfor %}
+
+    <div class="divider"></div>
+
+    <div class="row total">
+        <span>ИТОГО</span>
+        <span>{{ "%.2f"|format(total) }} ₽</span>
+    </div>
+</body>
+</html>

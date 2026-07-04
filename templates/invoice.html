@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Счёт {{ invoice_id }}</title>
+    <style>
+        @font-face {
+            font-family: 'InvoiceFont';
+            src: url('{{ font_path }}') format('truetype');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'InvoiceFont', 'DejaVu Sans', sans-serif;
+            font-size: 12pt;
+            color: #1a1a1a;
+            padding: 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 24pt;
+            color: #2563eb;
+        }
+
+        .meta {
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        .customer {
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+        }
+
+        .customer h2 {
+            font-size: 11pt;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        th:last-child,
+        td:last-child {
+            text-align: right;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 16pt;
+            font-weight: bold;
+            color: #2563eb;
+            padding: 16px 0;
+            border-top: 2px solid #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Счёт на оплату</h1>
+        <div class="meta">
+            <div><strong>№:</strong> {{ invoice_id }}</div>
+            <div><strong>Дата:</strong> {{ date }}</div>
+        </div>
+    </div>
+
+    <div class="customer">
+        <h2>Покупатель</h2>
+        <div><strong>{{ customer_name }}</strong></div>
+        <div>{{ customer_address }}</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Наименование</th>
+                <th>Кол-во</th>
+                <th>Цена</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ "%.2f"|format(item.unit_price) }} ₽</td>
+                <td>{{ "%.2f"|format(item.total) }} ₽</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total">Итого: {{ "%.2f"|format(total) }} ₽</div>
+</body>
+</html>
